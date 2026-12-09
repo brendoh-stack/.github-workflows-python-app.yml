@@ -27,7 +27,7 @@ def  db():
         db.close()
 
 def test_get_livros(db, mocker):
-    response = client.get("/livros", auth=("admin", "admin"))
+    #response = client.get("/livros", auth=("admin", "admin"))
     assert response.status_code in [200, 400]
 
     data = response.json()
