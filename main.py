@@ -150,7 +150,7 @@ def ver_livros_redis():
 @app.get("/livros")
 def get_livros(
     page: int = 1,
-    limit: int = 10,
+    limit: int = 0,
     db: Session = Depends(sessao_db),
     credentials: HTTPBasicCredentials = Depends(autenticar_meu_usuario)
 ):
