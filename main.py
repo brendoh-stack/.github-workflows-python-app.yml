@@ -165,7 +165,7 @@ def get_livros(
     livros = db.query(LivroDB).offset((page - 1) * limit).limit(limit).all()
 
     if not livros:
-        return {"message": "Não existe livro nenhum!!"}
+        return {"livros": []}
     
     total_livros = db.query(LivroDB).count()
 
