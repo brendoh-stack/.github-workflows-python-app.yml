@@ -15,5 +15,5 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Build da imagem Docker
-        working-directory: ./workflows # Substitua pelo nome real da pasta onde está o Dockerfile
         run: docker build -t my-fastapi-app .
+
