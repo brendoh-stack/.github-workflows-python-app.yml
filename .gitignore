@@ -168,7 +168,6 @@ error.log
 *.csv
 *.json
 *.yaml
-*.yml
 *.xml
 *.xls
 *.xlsx

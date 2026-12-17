@@ -15,6 +15,7 @@ celery = "^5.5.1"
 kafka-python = "^2.1.5"
 pytest = "^9.2.0"
 pytest-cov = "^7.1.0"
+elasticsearch = "^9.6.2"
 
 [build-system]
 requires = ["poetry-core"]
