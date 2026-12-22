@@ -6,6 +6,10 @@ on:
   pull_request:
     branches: [ "main" ]
 
+env:
+  IMAGE_NAME: fastapi-app
+  IMAGE_TAG: latest
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -30,5 +34,14 @@ jobs:
       - name: Executar testes com Pytest
         run: poetry run pytest
 
-      - name: Build da imagem Docker (etapa extra)
-        run: docker build . -t backend-livros-app
+      - name: Build da imagem Docker
+        run: docker build . -t ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+
+      - name: Validar container Docker
+        run: |
+          docker run -d --name test-container -p 8000:8000 ${{ env.IMAGE_NAME }}:${{ env.IMAGE_TAG }}
+          sleep 5
+          docker ps -f name=test-container | grep test-container
+          docker logs test-container
+          docker stop test-container
+          docker rm test-container
